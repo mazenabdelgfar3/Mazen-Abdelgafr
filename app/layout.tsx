@@ -5,7 +5,12 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { ScrollToTop } from "./components/scroll-to-top";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
+import {
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_URL,
+} from "../lib/site";
 import "./globals.css";
 
 const arabic = IBM_Plex_Sans_Arabic({
@@ -42,9 +47,19 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: "Mazen Abdelgfar", url: SITE_URL }],
   creator: "Mazen Abdelgfar",
+  publisher: SITE_NAME,
+  keywords: [...SITE_KEYWORDS],
+  category: "technology",
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     title: "Mazen Abdelgfar | مازن عبد الغفار — Software & AI Automation",
@@ -53,6 +68,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "ar_EG",
+    alternateLocale: ["en_US"],
     images: [
       {
         url: "/images/mazen-abdelgafar.jpg",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProject } from "../../projects-data";
+import { getProjectStructuredData } from "../../../lib/structured-data";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -24,8 +25,30 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.name} | المشاريع`,
+    title: `${project.name} | ${project.category}`,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.name} | ${project.category}`,
+      description: project.summary,
+      url: `/projects/${project.slug}`,
+      type: "article",
+      locale: "ar_EG",
+      images: [
+        {
+          url: project.image,
+          alt: project.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | ${project.category}`,
+      description: project.summary,
+      images: [project.image],
+    },
   };
 }
 
@@ -37,8 +60,16 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const structuredData = getProjectStructuredData(project);
+
   return (
     <main className="min-h-svh bg-white text-slate-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-6 sm:px-6 sm:pb-20 md:pt-10">
         <Link
           href="/#projects"

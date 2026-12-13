@@ -1,8 +1,4 @@
-import {
-  sendContactEmail,
-  type ContactEmailData,
-  type Web3FormsConfig,
-} from "@/lib/contact-email";
+import type { ContactRequest } from "@/lib/web3forms";
 
 export const runtime = "nodejs";
 
@@ -20,10 +16,10 @@ const START_OPTIONS: readonly string[] = [
   "حاليًا بدرس الفكرة فقط",
 ];
 
-type FieldName = keyof ContactEmailData;
+type FieldName = keyof ContactRequest;
 type FieldErrors = Partial<Record<FieldName, string>>;
 type ValidationResult =
-  | { success: true; data: ContactEmailData }
+  | { success: true; data: ContactRequest }
   | { success: false; fieldErrors: FieldErrors };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -36,7 +32,7 @@ function isEmail(value: string) {
 
 function validateSubmission(body: Record<string, unknown>): ValidationResult {
   const fieldErrors: FieldErrors = {};
-  const data: ContactEmailData = {
+  const data: ContactRequest = {
     name: "",
     email: "",
     phone: "",
@@ -90,11 +86,6 @@ function validateSubmission(body: Record<string, unknown>): ValidationResult {
     : { success: true, data };
 }
 
-function getEmailConfig(): Web3FormsConfig | null {
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  return accessKey ? { accessKey } : null;
-}
-
 function jsonError(message: string, status: number, extra?: object) {
   return Response.json({ ok: false, message, ...extra }, { status });
 }
@@ -139,19 +130,11 @@ export async function POST(request: Request) {
     });
   }
 
-  const config = getEmailConfig();
-  if (!config) {
-    return jsonError("خدمة الإرسال غير مهيأة حاليًا.", 503);
-  }
-
-  try {
-    await sendContactEmail(validation.data, config);
-    return Response.json({ ok: true, message: "تم إرسال طلبك بنجاح." });
-  } catch (error) {
-    console.error(
-      "Contact form email delivery failed:",
-      error instanceof Error ? error.message : "Unknown error",
-    );
-    return jsonError("تعذر إرسال الطلب الآن. حاول مرة أخرى لاحقًا.", 502);
-  }
+  // Validation only. The browser sends the validated request to Web3Forms
+  // because Web3Forms blocks server-side submissions on the free plan.
+  return Response.json({
+    ok: true,
+    message: "تم التحقق من الطلب.",
+    data: validation.data,
+  });
 }

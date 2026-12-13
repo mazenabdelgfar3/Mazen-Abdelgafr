@@ -11,45 +11,9 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { BookingAction } from "./booking-action";
 import { LandingSections } from "./components/landing-sections";
 import { SiteHeader } from "./components/site-header";
-import {
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-  SOCIAL_PROFILE_URLS,
-} from "../lib/site";
+import { homeStructuredData } from "../lib/structured-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Mazen Abdelgfar",
-      alternateName: "مازن عبد الغفار",
-      url: SITE_URL,
-      image: `${SITE_URL}/images/mazen-portrait.png`,
-      jobTitle: "Software Developer and AI Automation Specialist",
-      description: SITE_DESCRIPTION,
-      sameAs: SOCIAL_PROFILE_URLS,
-      knowsAbout: [
-        "Software development",
-        "Web and mobile application development",
-        "Artificial intelligence",
-        "Business process automation",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      inLanguage: ["ar-EG", "en"],
-      publisher: { "@id": `${SITE_URL}/#person` },
-    },
-  ],
-};
 
 const portraitVariant: Variants = {
   hidden: { opacity: 0, y: 26, scale: 0.985 },
@@ -85,7 +49,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
       <a

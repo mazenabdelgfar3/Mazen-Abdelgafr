@@ -16,6 +16,7 @@ import {
   type FormEvent,
 } from "react";
 import { WHATSAPP_URL } from "../../lib/site";
+import { sendContactRequest } from "../../lib/web3forms";
 import styles from "./work-with-me.module.css";
 
 const PROJECT_OPTIONS = [
@@ -31,6 +32,9 @@ const START_OPTIONS = [
   "خلال شهرين",
   "حاليًا بدرس الفكرة فقط",
 ] as const;
+
+// Keep the confirmation visible briefly, then open WhatsApp with the request.
+const WHATSAPP_OPEN_DELAY_MS = 1500;
 
 type FormValues = {
   name: string;
@@ -174,12 +178,30 @@ export default function WorkWithMePage() {
         return;
       }
 
+      // 1) Send the validated request to Web3Forms, which delivers it to Gmail.
+      const sendResult = await sendContactRequest({
+        name,
+        email: values.email.trim(),
+        phone: values.phone.trim(),
+        projectType: values.projectType,
+        startTime: values.startTime,
+        details: values.details.trim(),
+      });
+
+      if (!sendResult.success) {
+        setSubmissionError(sendResult.message);
+        return;
+      }
+
+      // 2) Show the confirmation state for the user.
       setSubmittedName(name);
       setWhatsappUrl(url);
+
+      // 3) Then open the WhatsApp message with the same request details.
       if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
       redirectTimerRef.current = setTimeout(() => {
         window.location.assign(url);
-      }, 1800);
+      }, WHATSAPP_OPEN_DELAY_MS);
     } catch {
       setSubmissionError("تعذر الاتصال بالخدمة. تحقق من اتصالك وحاول مرة أخرى.");
     } finally {
