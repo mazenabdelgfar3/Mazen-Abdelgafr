@@ -34,7 +34,7 @@ function getSiteUrl() {
   if (configuredUrl) return configuredUrl;
 
   if (process.env.VERCEL_ENV === "production") {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "mazen.vercel.app"}`;
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "mazenabdelgafr.vercel.app"}`;
   }
 
   if (process.env.VERCEL_URL) {
@@ -42,7 +42,7 @@ function getSiteUrl() {
   }
 
   return process.env.NODE_ENV === "production"
-    ? "https://mazen.vercel.app"
+    ? "https://mazenabdelgafr.vercel.app"
     : "http://localhost:3000";
 }
 

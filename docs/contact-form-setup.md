@@ -42,4 +42,4 @@ After changing environment variables, restart the development server. Configure 
 
 ## Vercel domain
 
-The site uses Vercel's production URL for canonical and social metadata, with `https://mazen.vercel.app` as the production fallback. Set `NEXT_PUBLIC_SITE_URL=https://mazen.vercel.app` in Vercel if you want to override that default. In Project Settings → Domains, make sure `mazen.vercel.app` is assigned to this project and its production deployment. No `vercel.json` or custom Next.js hosting configuration is required.
+The repository's `vercel.json` selects the Next.js framework, and `./` is the project root (where `package.json` lives). Do not set a custom output directory. Canonical and social metadata use Vercel's production URL, with `https://mazenabdelgafr.vercel.app` as the fallback. Set `NEXT_PUBLIC_SITE_URL=https://mazenabdelgafr.vercel.app` in Vercel only if you need to override it. In Project Settings → Domains, ensure `mazenabdelgafr.vercel.app` is assigned to this project and its production deployment.
