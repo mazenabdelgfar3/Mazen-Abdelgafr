@@ -1,0 +1,387 @@
+/*
+From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/tough-fireant-47
+MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem)
+*/
+/*
+From Uiverse.io by SSpisso - https://uiverse.io/SSpisso/kind-cobra-45
+MIT License, Copyright (c) mi-series, mi-series (Md Mainul Islam Satabddo), SSpisso
+*/
+
+.uiverseButton {
+  margin: 0;
+  min-height: 52px;
+  min-width: 220px;
+  padding: 0.625rem 1rem;
+  border: 0;
+  border-bottom: 3px solid #075985;
+  border-radius: 0.75rem;
+  background: #0369a1;
+  color: #ffffff;
+  box-shadow: 0 12px 26px -16px rgba(2, 132, 199, 0.5);
+  font-weight: 700;
+  cursor: pointer;
+  direction: rtl;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.autoWidth {
+  width: auto;
+}
+
+.uiverseButton:hover {
+  background: #0284c7;
+  transform: translateY(-1px);
+}
+
+.uiverseButton:active {
+  transform: scale(0.98);
+}
+
+.uiverseButton:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 3px;
+}
+
+.buttonText {
+  position: relative;
+  z-index: 1;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .uiverseButton {
+    min-width: 0;
+  }
+
+  .autoWidth {
+    width: min(220px, 100%);
+  }
+}
+
+.bookingCard {
+  direction: rtl;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 18px;
+  background: #090b0e;
+  box-shadow:
+    0 24px 70px -34px rgba(56, 189, 248, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.025) inset;
+}
+
+.cardTitle {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+  color: #f4f7fa;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cardBody {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.formSection {
+  display: grid;
+  gap: 10px;
+}
+
+.sectionLabel {
+  color: #38bdf8;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldGroup label,
+.formSection > label {
+  color: #cbd5df;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.fieldGroup input,
+.formSection textarea {
+  width: 100%;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 8px;
+  background: #0d1318;
+  color: #f4f7fa;
+  outline: none;
+  transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+
+.fieldGroup input {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.formSection textarea {
+  min-height: 96px;
+  resize: vertical;
+  padding: 10px 12px;
+  line-height: 1.7;
+}
+
+.fieldGroup input::placeholder,
+.formSection textarea::placeholder {
+  color: #73808b;
+}
+
+.fieldGroup input:focus,
+.formSection textarea:focus {
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08);
+  background: #101820;
+}
+
+.fieldError {
+  color: #fca5a5;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.projectOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.projectOption {
+  min-height: 40px;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  border-radius: 8px;
+  background: #0d1318;
+  color: #b9c4ce;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease, transform 250ms ease;
+}
+
+.projectOption:hover,
+.projectOption:focus-visible {
+  border-color: rgba(56, 189, 248, 0.58);
+  color: #effbff;
+  outline: none;
+}
+
+.projectOptionActive {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.11);
+  color: #e8f8ff;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.08);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  background: rgba(14, 116, 144, 0.08);
+}
+
+.footerMeta {
+  display: grid;
+  gap: 2px;
+  color: #7dd3fc;
+  font-size: 0.69rem;
+}
+
+.footerMeta strong {
+  color: #f4f7fa;
+  font-size: 0.78rem;
+}
+
+.submitButton {
+  min-height: 42px;
+  min-width: 150px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #38bdf8, #22d3ee);
+  color: #071019;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 250ms ease, transform 250ms ease;
+}
+
+.submitButton:hover {
+  filter: brightness(1.05);
+}
+
+.startOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.successNotice {
+  display: grid;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.09);
+  color: #e8f8ff;
+  font-size: 0.82rem;
+}
+
+.successNotice a {
+  width: fit-content;
+  color: #7dd3fc;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .cardBody {
+    padding: 14px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectOptions,
+  .startOptions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cardFooter {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 12px 14px;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverseButton {
+    transition-duration: 0.01ms;
+  }
+}
+
+.bookingCard {
+  border-color: #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 16px 44px -38px rgba(15, 23, 42, 0.3);
+}
+
+.cardTitle {
+  border-bottom-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.sectionLabel,
+.footerMeta {
+  color: #0369a1;
+}
+
+.fieldGroup label,
+.formSection > label {
+  color: #334155;
+}
+
+.fieldGroup input,
+.formSection textarea,
+.projectOption {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.fieldGroup input::placeholder,
+.formSection textarea::placeholder {
+  color: #64748b;
+}
+
+.fieldGroup input:focus,
+.formSection textarea:focus {
+  border-color: #0284c7;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.fieldError {
+  color: #b91c1c;
+}
+
+.divider {
+  background: #e2e8f0;
+}
+
+.projectOption {
+  color: #334155;
+}
+
+.projectOption:hover,
+.projectOption:focus-visible,
+.projectOptionActive {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  color: #075985;
+}
+
+.cardFooter {
+  border-top-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.footerMeta strong {
+  color: #0f172a;
+}
+
+.successNotice {
+  border-top-color: #bae6fd;
+  background: #f0f9ff;
+  color: #0f172a;
+}
+
+.successNotice a {
+  color: #0369a1;
+}

@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model leads {
+  id         Int          @id @default(autoincrement())
+  name       String       @db.VarChar(255)
+  email      String       @db.VarChar(255)
+  lead_notes lead_notes[]
+
+  @@index([email])
+}
+
+model admin_users {
+  id         Int          @id @default(autoincrement())
+  name       String       @db.VarChar(255)
+  email      String       @db.VarChar(255)
+  lead_notes lead_notes[]
+
+  @@index([email])
+}
+
+model lead_notes {
+  id       Int         @id @default(autoincrement())
+  lead_id  Int
+  admin_id Int
+  note     String      @db.Text
+  lead     leads       @relation(fields: [lead_id], references: [id], onDelete: Cascade)
+  admin    admin_users @relation(fields: [admin_id], references: [id], onDelete: Restrict)
+
+  @@index([lead_id])
+  @@index([admin_id])
+}
+
+model projects {
+  id     Int    @id @default(autoincrement())
+  name   String @db.VarChar(255)
+  status String @db.VarChar(50)
+
+  @@index([status])
+}

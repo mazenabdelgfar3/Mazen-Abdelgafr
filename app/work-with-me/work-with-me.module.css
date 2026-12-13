@@ -1,0 +1,466 @@
+/*
+From Uiverse.io by SSpisso - https://uiverse.io/SSpisso/kind-cobra-45
+MIT License, Copyright (c) mi-series, mi-series (Md Mainul Islam Satabddo), SSpisso
+*/
+
+.page {
+  min-height: 100dvh;
+  direction: rtl;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 20%, rgba(56, 189, 248, 0.09), transparent 72%),
+    linear-gradient(145deg, #090b0e 0%, #0a1015 58%, #090b0e 100%);
+  color: #f4f7fa;
+  padding: 24px 20px 64px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: #a9b4bf;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 250ms ease, transform 250ms ease;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  color: #38bdf8;
+  transform: translateX(3px);
+  outline: none;
+}
+
+.shell {
+  width: 100%;
+  max-width: 720px;
+  margin: 34px auto 0;
+}
+
+.header {
+  margin-bottom: 22px;
+  text-align: start;
+}
+
+.eyebrow,
+.successLabel {
+  color: #38bdf8;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.header h1 {
+  max-width: 680px;
+  margin: 10px 0 8px;
+  color: #ffffff;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(2.15rem, 7vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.header p {
+  max-width: 560px;
+  color: #aab4bf;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  line-height: 1.8;
+}
+
+.formCard,
+.successCard {
+  direction: rtl;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 18px;
+  background: #090b0e;
+  box-shadow: 0 28px 80px -42px rgba(56, 189, 248, 0.34);
+}
+
+.cardTitle {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  color: #f4f7fa;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.cardBody {
+  display: grid;
+  gap: 15px;
+  padding: 18px 20px;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.sectionLabel {
+  color: #38bdf8;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldGroup label,
+.section > label {
+  color: #cbd5df;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.fieldGroup input,
+.section textarea {
+  width: 100%;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 8px;
+  background: #0d1318;
+  color: #f4f7fa;
+  outline: none;
+  transition: border-color 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
+}
+
+.fieldGroup input {
+  height: 44px;
+  padding: 0 12px;
+}
+
+.section textarea {
+  min-height: 112px;
+  resize: vertical;
+  padding: 11px 12px;
+  line-height: 1.75;
+}
+
+.fieldGroup input::placeholder,
+.section textarea::placeholder {
+  color: #73808b;
+}
+
+.fieldGroup input:focus,
+.section textarea:focus {
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08);
+  background: #101820;
+}
+
+.fieldError {
+  color: #fca5a5;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.errorNotice {
+  padding: 12px 20px;
+  border-top: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.option {
+  min-height: 44px;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  border-radius: 8px;
+  background: #0d1318;
+  color: #b9c4ce;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease, transform 250ms ease;
+}
+
+.option:hover,
+.option:focus-visible {
+  border-color: rgba(56, 189, 248, 0.58);
+  color: #effbff;
+  outline: none;
+}
+
+.optionActive {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.11);
+  color: #e8f8ff;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  background: rgba(14, 116, 144, 0.08);
+}
+
+.footerMeta {
+  display: grid;
+  gap: 2px;
+  color: #7dd3fc;
+  font-size: 0.69rem;
+}
+
+.footerMeta strong {
+  color: #f4f7fa;
+  font-size: 0.78rem;
+}
+
+.submitButton,
+.whatsappButton {
+  min-height: 44px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #38bdf8, #22d3ee);
+  color: #071019;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.submitButton {
+  min-width: 150px;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.whatsappButton {
+  width: fit-content;
+  min-width: 210px;
+  padding: 0 16px;
+}
+
+.submitButton:focus-visible,
+.whatsappButton:focus-visible,
+.resetButton:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.successCard {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.successCard h2 {
+  margin: 8px 0 6px;
+  color: #ffffff;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  line-height: 1.35;
+}
+
+.successCard p {
+  color: #aab4bf;
+  line-height: 1.75;
+}
+
+.resetButton {
+  width: fit-content;
+  border: 0;
+  background: transparent;
+  color: #7dd3fc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 18px 14px 48px;
+  }
+
+  .shell {
+    margin-top: 26px;
+  }
+
+  .header h1 {
+    font-size: clamp(2.1rem, 11vw, 3.1rem);
+  }
+
+  .cardBody {
+    padding: 14px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .optionsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cardFooter {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 12px 14px;
+  }
+
+  .submitButton,
+  .whatsappButton {
+    width: 100%;
+  }
+
+  .successCard {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink,
+  .option,
+  .submitButton,
+  .whatsappButton {
+    transition-duration: 0.01ms;
+  }
+}
+
+.page {
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 20%, rgba(56, 189, 248, 0.07), transparent 72%),
+    #ffffff;
+  color: #0f172a;
+}
+
+.backLink,
+.header p {
+  color: #475569;
+}
+
+.header h1,
+.cardTitle,
+.footerMeta strong,
+.successCard h2 {
+  color: #0f172a;
+}
+
+.header p,
+.successCard p {
+  color: #475569;
+}
+
+.formCard,
+.successCard {
+  border-color: #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 20px 56px -44px rgba(15, 23, 42, 0.28);
+}
+
+.cardTitle,
+.divider {
+  border-bottom-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.sectionLabel,
+.footerMeta,
+.resetButton {
+  color: #0369a1;
+}
+
+.fieldGroup label,
+.section > label {
+  color: #334155;
+}
+
+.fieldGroup input,
+.section textarea,
+.option {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.fieldGroup input::placeholder,
+.section textarea::placeholder {
+  color: #64748b;
+}
+
+.fieldGroup input:focus,
+.section textarea:focus {
+  border-color: #0284c7;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.fieldError {
+  color: #b91c1c;
+}
+
+.errorNotice {
+  border-top-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+}
+
+.option {
+  color: #334155;
+}
+
+.option:hover,
+.option:focus-visible,
+.optionActive {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  color: #075985;
+}
+
+.cardFooter {
+  border-top-color: #e2e8f0;
+  background: #f8fafc;
+}
