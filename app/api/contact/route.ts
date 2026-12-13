@@ -1,7 +1,7 @@
 import {
   sendContactEmail,
   type ContactEmailData,
-  type GmailConfig,
+  type Web3FormsConfig,
 } from "@/lib/contact-email";
 
 export const runtime = "nodejs";
@@ -90,23 +90,9 @@ function validateSubmission(body: Record<string, unknown>): ValidationResult {
     : { success: true, data };
 }
 
-function getGmailConfig(): GmailConfig | null {
-  const username = process.env.GMAIL_USER?.trim();
-  const appPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
-  const recipient = process.env.CONTACT_RECEIVER_EMAIL?.trim();
-
-  if (
-    !username ||
-    !isEmail(username) ||
-    !appPassword ||
-    appPassword.length !== 16 ||
-    !recipient ||
-    !isEmail(recipient)
-  ) {
-    return null;
-  }
-
-  return { username, appPassword, recipient };
+function getEmailConfig(): Web3FormsConfig | null {
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  return accessKey ? { accessKey } : null;
 }
 
 function jsonError(message: string, status: number, extra?: object) {
@@ -153,7 +139,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const config = getGmailConfig();
+  const config = getEmailConfig();
   if (!config) {
     return jsonError("خدمة الإرسال غير مهيأة حاليًا.", 503);
   }

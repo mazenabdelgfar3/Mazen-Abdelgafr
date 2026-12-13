@@ -1,26 +1,20 @@
 # Contact form email setup
 
-The `/work-with-me` form sends submissions to Gmail through a Next.js API route and SMTP. It does not save submissions to a database.
+The `/work-with-me` form validates submissions in the browser and in a Next.js API route, then sends them to Web3Forms. It does not save submissions to a database. The access key stays server-side.
 
-## Configure Gmail
+## Configure Web3Forms
 
-1. Choose the Gmail account that will send notifications and enable 2-Step Verification.
-2. Create an App Password for this application in your Google Account security settings. Use the generated 16-character password, not your normal Gmail password.
-3. Copy `.env.example` to `.env.local` in the project root.
-4. Set the server-only values in `.env.local`:
-   - `GMAIL_USER`: the Gmail account that generated the App Password.
-   - `GMAIL_APP_PASSWORD`: the generated App Password (spaces are optional).
-   - `CONTACT_RECEIVER_EMAIL`: the Gmail address that should receive the notifications.
-5. Keep `.env.local` private and do not add `NEXT_PUBLIC_` to these variable names.
+1. Create a Web3Forms access key for the email inbox that should receive contact requests, and complete any recipient verification requested by the service.
+2. Copy `.env.example` to `.env.local` in the project root and set `WEB3FORMS_ACCESS_KEY` to the access key.
+3. Keep `.env.local` private. Do not add a `NEXT_PUBLIC_` prefix; the API route sends requests to Web3Forms without exposing the key to visitors.
 
 ## Test locally
 
 1. Start the app with `npm run dev`.
 2. Open `http://localhost:3000/work-with-me`.
-3. Submit the form with valid name, email, phone, project type, start timing, and details.
-4. Confirm the success state appears and a notification arrives at `CONTACT_RECEIVER_EMAIL`. The message includes every form field and the Cairo-local timestamp; replying to the email addresses the submitter.
-5. Try an empty field and an invalid email to confirm client-side validation. The API also validates submissions independently.
-6. To test the API directly in PowerShell, send a JSON `POST` to `http://localhost:3000/api/contact`:
+3. Submit the form with valid name, email, phone, project type, start timing, and details. Confirm the success state appears and a message arrives at the inbox linked to the Web3Forms key. The email contains all form fields and a Cairo-local timestamp; replies go to the submitter.
+4. Try an empty field and an invalid email to confirm client-side validation. The API also validates submissions independently.
+5. To test the API directly in PowerShell, send a JSON `POST` to `http://localhost:3000/api/contact`:
 
    ```powershell
    $body = @{
@@ -36,9 +30,9 @@ The `/work-with-me` form sends submissions to Gmail through a Next.js API route 
    Invoke-RestMethod -Uri "http://localhost:3000/api/contact" -Method Post -ContentType "application/json" -Body $body
    ```
 
-   Unsupported methods return HTTP 405 with JSON. Validation errors return HTTP 400, oversized requests return HTTP 413, missing Gmail configuration returns HTTP 503, and email delivery errors return HTTP 502.
+   Unsupported methods return HTTP 405 with JSON. Validation errors return HTTP 400, oversized requests return HTTP 413, missing Web3Forms configuration returns HTTP 503, and email delivery errors return HTTP 502.
 
-After changing environment variables, restart the development server. Configure the same variables in your hosting provider before deploying.
+After changing environment variables, restart the development server. Add `WEB3FORMS_ACCESS_KEY` in Vercel Project Settings → Environment Variables for the environments you deploy, then redeploy.
 
 ## Vercel domain
 

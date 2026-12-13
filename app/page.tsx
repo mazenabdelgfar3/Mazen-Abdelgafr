@@ -11,8 +11,45 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { BookingAction } from "./booking-action";
 import { LandingSections } from "./components/landing-sections";
 import { SiteHeader } from "./components/site-header";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_PROFILE_URLS,
+} from "../lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Mazen Abdelgfar",
+      alternateName: "مازن عبد الغفار",
+      url: SITE_URL,
+      image: `${SITE_URL}/images/mazen-portrait.png`,
+      jobTitle: "Software Developer and AI Automation Specialist",
+      description: SITE_DESCRIPTION,
+      sameAs: SOCIAL_PROFILE_URLS,
+      knowsAbout: [
+        "Software development",
+        "Web and mobile application development",
+        "Artificial intelligence",
+        "Business process automation",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      inLanguage: ["ar-EG", "en"],
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
 
 const portraitVariant: Variants = {
   hidden: { opacity: 0, y: 26, scale: 0.985 },
@@ -45,6 +82,12 @@ export default function Home() {
 
   return (
     <main id="main" tabIndex={-1} className="outline-none">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <a
         href="#when-to-contact"
         className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-canvas"
@@ -81,10 +124,10 @@ export default function Home() {
         >
           <motion.div variants={fadeUp} className="mb-3">
             <span
-              dir="ltr"
+              dir="auto"
               className="font-mono text-[9px] font-semibold tracking-[0.14em] text-[#0284c7] sm:text-[11px] sm:tracking-[0.18em]"
             >
-              SYSTEM DESIGN | WEB • MOBILE • AI SYSTEMS
+              Mazen Abdelgfar | مازن عبد الغفار
             </span>
           </motion.div>
 
@@ -101,6 +144,15 @@ export default function Home() {
               نزوّد مبيعاتك، نكبّر شغلك، ونوفّر مجهود فريقك.
             </span>
           </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-3 max-w-[34rem] text-sm font-medium leading-7 text-slate-600 sm:text-base"
+          >
+            أنا مازن عبد الغفار (
+            <span dir="ltr" className="inline-block">Mazen Abdelgfar</span>
+            )، مطور برمجيات متخصص في تطوير المواقع والأنظمة، وبناء حلول الذكاء الاصطناعي والأتمتة.
+          </motion.p>
 
           <motion.div
             variants={fadeUp}

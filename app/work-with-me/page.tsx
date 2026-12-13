@@ -15,9 +15,8 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
+import { WHATSAPP_URL } from "../../lib/site";
 import styles from "./work-with-me.module.css";
-
-export const WHATSAPP_NUMBER = "20103334967";
 
 const PROJECT_OPTIONS = [
   "نظام ويب",
@@ -133,7 +132,7 @@ export default function WorkWithMePage() {
       values.details.trim(),
     ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
     setIsSubmitting(true);
 
     try {

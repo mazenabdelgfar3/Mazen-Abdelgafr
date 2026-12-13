@@ -20,7 +20,7 @@ export default function NotFound() {
 
       <p className="caption-1 text-muted">
         <span dir="ltr" className="font-mono">
-          @mazenabdelgafar
+          @mazenabdelgfar
         </span>
       </p>
     </main>

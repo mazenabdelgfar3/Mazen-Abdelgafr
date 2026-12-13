@@ -4,6 +4,8 @@ import {
   IBM_Plex_Sans_Arabic,
   JetBrains_Mono,
 } from "next/font/google";
+import { ScrollToTop } from "./components/scroll-to-top";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
 import "./globals.css";
 
 const arabic = IBM_Plex_Sans_Arabic({
@@ -27,45 +29,30 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const description = "ببني لك مواقع وأنظمة وحلول AI مربوطة بأتمتة.";
-
-function getSiteUrl() {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configuredUrl) return configuredUrl;
-
-  if (process.env.VERCEL_ENV === "production") {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "mazenabdelgafr.vercel.app"}`;
-  }
-
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-
-  return process.env.NODE_ENV === "production"
-    ? "https://mazenabdelgafr.vercel.app"
-    : "http://localhost:3000";
-}
-
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
-  title: "مازن عبد الغفار | مواقع وأنظمة وحلول AI",
-  description,
-  applicationName: "مازن عبد الغفار",
-  authors: [{ name: "مازن عبد الغفار" }],
-  creator: "مازن عبد الغفار",
+  title: {
+    default: "Mazen Abdelgfar | مازن عبد الغفار — Software & AI Automation",
+    template: "%s | Mazen Abdelgfar",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Mazen Abdelgfar", url: SITE_URL }],
+  creator: "Mazen Abdelgfar",
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: "مازن عبد الغفار",
-    description,
-    type: "profile",
+    title: "Mazen Abdelgfar | مازن عبد الغفار — Software & AI Automation",
+    description: SITE_DESCRIPTION,
+    type: "website",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "ar_EG",
-    username: "mazenabdelgafar",
     images: [
       {
         url: "/images/mazen-abdelgafar.jpg",
@@ -77,8 +64,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "مازن عبد الغفار",
-    description,
+    title: "Mazen Abdelgfar | مازن عبد الغفار — Software & AI Automation",
+    description: SITE_DESCRIPTION,
     images: ["/images/mazen-abdelgafar.jpg"],
   },
 };
@@ -100,7 +87,10 @@ export default function RootLayout({
       dir="rtl"
       className={`${arabic.variable} ${display.variable} ${mono.variable} font-sans`}
     >
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <ScrollToTop />
+        {children}
+      </body>
     </html>
   );
 }

@@ -14,8 +14,12 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "framer-motion";
-import { BookingAction, CONTACT_DISPLAY_PHONE, WHATSAPP_NUMBER } from "../booking-action";
+import { BookingAction } from "../booking-action";
 import { PROJECTS } from "../projects-data";
+import {
+  CONTACT_DISPLAY_PHONE,
+  WHATSAPP_URL,
+} from "../../lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -39,7 +43,7 @@ const SOCIAL_LINKS = [
   {
     label: "واتساب",
     handle: "تواصل مباشر",
-    href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("انا مليت الفورم")}`,
+    href: `${WHATSAPP_URL}?text=${encodeURIComponent("انا مليت الفورم")}`,
     icon: "whatsapp",
   },
   {
@@ -51,7 +55,7 @@ const SOCIAL_LINKS = [
   {
     label: "إنستجرام",
     handle: "@mazenabdelgfar",
-    href: "https://www.instagram.com/mazenabdelgfar/?hl=ar",
+    href: "https://www.instagram.com/mazenabdelgfar/",
     icon: "instagram",
   },
   {
@@ -236,7 +240,11 @@ export function LandingSections() {
                       </a>
                     )}
                     <Link
-                      href={`/projects/${project.slug}`}
+                      href={
+                        project.slug === "car-auto"
+                          ? "/projects/car-auto"
+                          : `/projects/${project.slug}`
+                      }
                       className={project.previewUrl ? "project-secondary-link" : "project-primary-link"}
                     >
                       {project.previewUrl
@@ -354,7 +362,7 @@ export function LandingSections() {
           </motion.div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
             <p>مازن عبد الغفار — مواقع، أنظمة، وحلول ذكاء اصطناعي</p>
-            <p dir="ltr" className="font-mono">@mazenabdelgafar</p>
+            <p dir="ltr" className="font-mono">@mazenabdelgfar</p>
           </div>
         </div>
       </footer>

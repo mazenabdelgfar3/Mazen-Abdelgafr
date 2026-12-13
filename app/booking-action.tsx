@@ -3,6 +3,7 @@
 import { ArrowUpLeft, WhatsappLogo, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { WHATSAPP_URL } from "../lib/site";
 import uiverseStyles from "./booking-action.module.css";
 import {
   useEffect,
@@ -12,10 +13,6 @@ import {
   type FormEvent,
   type MouseEvent,
 } from "react";
-
-// غيّر الرقم هنا بصيغة دولية بدون + أو أصفار بادئة.
-export const WHATSAPP_NUMBER = "20103334967";
-export const CONTACT_DISPLAY_PHONE = "0103334967";
 
 type FormValues = {
   name: string;
@@ -174,7 +171,7 @@ export function BookingAction({
       values.details.trim(),
     ].join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`انا مليت الفورم\n${message}`)}`;
+    const url = `${WHATSAPP_URL}?text=${encodeURIComponent(`انا مليت الفورم\n${message}`)}`;
     setWhatsappUrl(url);
     setSubmitted(true);
 
