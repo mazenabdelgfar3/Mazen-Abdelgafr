@@ -70,6 +70,12 @@ const professionalService = {
   founder: { "@id": PERSON_ID },
   employee: { "@id": PERSON_ID },
   sameAs: SOCIAL_PROFILE_URLS,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cairo",
+    addressCountry: "EG",
+  },
+  telephone: `+${WHATSAPP_NUMBER}`,
   knowsLanguage: ["ar", "en"],
   areaServed: [
     { "@type": "Country", name: "Egypt" },
