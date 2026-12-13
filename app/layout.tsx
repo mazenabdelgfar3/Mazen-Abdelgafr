@@ -29,10 +29,28 @@ const mono = JetBrains_Mono({
 
 const description = "ببني لك مواقع وأنظمة وحلول AI مربوطة بأتمتة.";
 
+function getSiteUrl() {
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configuredUrl) return configuredUrl;
+
+  if (process.env.VERCEL_ENV === "production") {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "mazen.vercel.app"}`;
+  }
+
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+
+  return process.env.NODE_ENV === "production"
+    ? "https://mazen.vercel.app"
+    : "http://localhost:3000";
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(getSiteUrl()),
+  alternates: {
+    canonical: "/",
+  },
   title: "مازن عبد الغفار | مواقع وأنظمة وحلول AI",
   description,
   applicationName: "مازن عبد الغفار",

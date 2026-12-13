@@ -39,3 +39,7 @@ The `/work-with-me` form sends submissions to Gmail through a Next.js API route 
    Unsupported methods return HTTP 405 with JSON. Validation errors return HTTP 400, oversized requests return HTTP 413, missing Gmail configuration returns HTTP 503, and email delivery errors return HTTP 502.
 
 After changing environment variables, restart the development server. Configure the same variables in your hosting provider before deploying.
+
+## Vercel domain
+
+The site uses Vercel's production URL for canonical and social metadata, with `https://mazen.vercel.app` as the production fallback. Set `NEXT_PUBLIC_SITE_URL=https://mazen.vercel.app` in Vercel if you want to override that default. In Project Settings → Domains, make sure `mazen.vercel.app` is assigned to this project and its production deployment. No `vercel.json` or custom Next.js hosting configuration is required.
